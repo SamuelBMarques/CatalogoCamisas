@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <title>Catálogo de camisas</title>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
+  <link href="estilo.css" rel="stylesheet">
+</head>
+<body>
+  <header>
+    <h1>Camisas de time</h1>
+    <p>Toque em uma peça para ver de perto</p>
+  </header>
+  <main>
+    <nav class="filtros">
+      <button class="ativo" data-tipo="todos">Todos</button>
+      <button data-tipo="camisa">Camisas</button>
+      <button data-tipo="kit">Kits infantis</button>
+    </nav>
+    <p id="aviso" role="status"></p>
+    <div class="grade" id="grade"></div>
+  </main>
+  <footer>Todas as peças são réplicas (não são produtos oficiais).</footer>
+  <script src="app.js"></script>
+  <script>
+    let produtos = [];
+
+    function mostrar(tipo) {
+      const lista = produtos
+        .filter(p => tipo === "todos" || p.tipo === tipo)
+        .sort((a, b) => !disponiveis(a).length - !disponiveis(b).length); // esgotados no fim
+
+      document.getElementById("grade").innerHTML = lista.map(p => {
+        const tams = disponiveis(p);
+        return `
+          <a class="card ${tams.length ? "" : "esgotado"}" href="produto.html?id=${encodeURIComponent(p.id)}">
+            <img alt="${p.nome}">
+            <h2>${p.nome}</h2>
+            <div class="chips">${tams.length
+              ? tams.map(t => `<span>${rotulo(p, t)}</span>`).join("")
+              : "<span>Esgotado</span>"}</div>
+            <strong>${preco(p)}</strong>
+          </a>`;
+      }).join("");
+
+      document.querySelectorAll("#grade img").forEach((img, i) => carregarFoto(img, lista[i], "frente"));
+    }
+
+    document.querySelectorAll(".filtros button").forEach(botao => {
+      botao.addEventListener("click", () => {
+        document.querySelector(".filtros .ativo").classList.remove("ativo");
+        botao.classList.add("ativo");
+        mostrar(botao.dataset.tipo);
+      });
+    });
+
+    carregarEstoque().then(lista => {
+      produtos = lista;
+      mostrar(document.querySelector(".filtros .ativo").dataset.tipo);
+    });
+  </script>
+</body>
+</html>

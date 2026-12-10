@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <title>Detalhes da peça</title>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
+  <link href="estilo.css" rel="stylesheet">
+</head>
+<body>
+  <header><a href="index.html">&larr; Voltar ao catálogo</a></header>
+  <main class="detalhe">
+    <p id="aviso" role="status"></p>
+    <div class="fotos">
+      <figure><img id="frente" alt="Frente"><figcaption>Frente</figcaption></figure>
+      <figure><img id="verso" alt="Verso"><figcaption>Verso</figcaption></figure>
+    </div>
+    <p class="dica">Toque em uma foto para ampliar</p>
+    <h1 id="nome">Carregando...</h1>
+    <strong id="preco"></strong>
+    <div class="chips" id="tamanhos"></div>
+    <a class="botao" id="zap" hidden>Chamar no WhatsApp</a>
+    <details id="medidas" hidden>
+      <summary>Medidas dos kits infantis (confira a altura)</summary>
+      <table>
+        <tr><th>Idade</th><th>Altura (cm)</th><th>Comprimento (cm)</th><th>Largura (cm)</th></tr>
+        <tr><td>3-4</td><td>95-105</td><td>44</td><td>35</td></tr>
+        <tr><td>4-5</td><td>105-115</td><td>47</td><td>37</td></tr>
+        <tr><td>5-6</td><td>115-125</td><td>50</td><td>39</td></tr>
+        <tr><td>6-7</td><td>125-135</td><td>53</td><td>41</td></tr>
+        <tr><td>8-9</td><td>135-145</td><td>56</td><td>43</td></tr>
+        <tr><td>10-11</td><td>145-155</td><td>59</td><td>45</td></tr>
+        <tr><td>12-13</td><td>155-165</td><td>62</td><td>47</td></tr>
+      </table>
+    </details>
+  </main>
+  <dialog id="zoom"><img alt="Foto ampliada"></dialog>
+  <footer>Todas as peças são réplicas (não são produtos oficiais).</footer>
+  <script src="app.js"></script>
+  <script>
+    const $ = id => document.getElementById(id);
+    const id = new URLSearchParams(location.search).get("id");
+
+    carregarEstoque().then(lista => {
+      const p = lista.find(item => item.id === id);
+      if (!p) { $("nome").textContent = "Peça não encontrada"; return; }
+
+      const tams = disponiveis(p);
+      document.title = p.nome;
+      $("nome").textContent = p.nome;
+      $("preco").textContent = preco(p);
+      $("tamanhos").innerHTML = tams.length
+        ? tams.map(t => `<span>${rotulo(p, t)} · ${p[t]} un.</span>`).join("")
+        : "<span>Esgotado</span>";
+      carregarFoto($("frente"), p, "frente");
+      carregarFoto($("verso"), p, "verso");
+      $("medidas").hidden = p.tipo !== "kit";
+      if (tams.length) {
+        $("zap").href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent("Oi! Tenho interesse: " + p.nome)}`;
+        $("zap").hidden = false;
+      }
+    });
+
+    // Toque na foto abre em tela cheia; toque de novo fecha
+    document.querySelectorAll(".fotos img").forEach(img => img.addEventListener("click", () => {
+      $("zoom").querySelector("img").src = img.src;
+      $("zoom").showModal();
+    }));
+    $("zoom").addEventListener("click", () => $("zoom").close());
+  </script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+id,nome,tipo,pasta,versao,preco,P,M,G,GG,16,18,20,22,24,26,28
+camisas-atleticomineiro-1,Camisa Atlético Mineiro 1,camisa,camisas/atleticomineiro,1,100,,2,2,1,,,,,,,
+camisas-cruzeiro-1,Camisa Cruzeiro 1,camisa,camisas/cruzeiro,1,100,1,2,2,,,,,,,,
+camisas-japao-2,Camisa Japão 2,camisa,camisas/japao,2,100,1,1,1,,,,,,,,
+camisas-espanha-2,Camisa Espanha 2,camisa,camisas/espanha,2,100,1,1,1,,,,,,,,
+camisas-atleticomineiro-2,Camisa Atlético Mineiro 2,camisa,camisas/atleticomineiro,2,100,,1,1,1,,,,,,,
+camisas-cruzeiro-2,Camisa Cruzeiro 2,camisa,camisas/cruzeiro,2,100,,1,1,1,,,,,,,
+camisas-barcelona-1,Camisa Barcelona 1,camisa,camisas/barcelona,1,100,,,1,1,,,,,,,
+camisas-realmadrid-1,Camisa Real Madrid 1,camisa,camisas/realmadrid,1,100,,1,1,,,,,,,,
+camisas-astonvilla-2,Camisa Aston Villa 2,camisa,camisas/astonvilla,2,100,,1,,1,,,,,,,
+camisas-argentina-1,Camisa Argentina 1,camisa,camisas/argentina,1,100,,1,1,,,,,,,,
+kitinfantil-japao-2,Kit Japão 2,kit,kitinfantil/japao,2,120,,,,,,,,,1,,1
+kitinfantil-suecia-2,Kit Suécia 2,kit,kitinfantil/suecia,2,120,,,,,,,1,,,1,
+kitinfantil-espanha-2,Kit Espanha 2,kit,kitinfantil/espanha,2,120,,,,,,,,,1,,1
+kitinfantil-argentina-2,Kit Argentina 2,kit,kitinfantil/argentina,2,120,,,,,,,1,,,1,
+kitinfantil-africadosul-2,Kit África do Sul 2,kit,kitinfantil/africadosul,2,120,,,,,,,,,1,,1
+kitinfantil-curacao-2,Kit Curaçao 2,kit,kitinfantil/curacao,2,120,,,,,,,,1,,1,
+kitinfantil-alemanha-2,Kit Alemanha 2,kit,kitinfantil/alemanha,2,120,,,,,,,,1,,,1
+kitinfantil-irlanda-2,Kit Irlanda 2,kit,kitinfantil/irlanda,2,120,,,,,,1,,,1,,
+kitinfantil-barcelona-1,Kit Barcelona 1,kit,kitinfantil/barcelona,1,120,,,,,,,,,,1,1
+kitinfantil-realbetis,Kit Real Betis,kit,kitinfantil/realbetis,,120,,,,,,,,,1,1,
